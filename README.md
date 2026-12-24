@@ -39,10 +39,47 @@ There is no setBalance() so that the balance can only change through deposit, wi
 
 ## Question 2: Inheritance
 
+Run: `java VehicleTest`
+
+Output:
+
+```
+Reg: GR-1234-24 | Capacity: 15 | Route: Madina - Circle
+Fare for 20 km: GHS 21.00
+Reg: GT-5678-23 | Capacity: 4 | A/C: Yes
+Fare for 20 km: GHS 48.00
+Reg: AS-2468-22 | Capacity: 50 | Company: STC
+Fare for 20 km: GHS 70.00
+Reg: GW-1357-25 | Capacity: 30 | Company: VIP Transport | Wi-Fi: Yes
+Fare for 20 km: GHS 105.00
+```
+
+Class hierarchy:
+
+```
+Vehicle
+|-- Trotro
+|-- Taxi
+|-- IntercityBus
+    |-- VipBus
+```
+
+Compiler error when overriding getRegistrationNumber() in Taxi:
+
+```
+Taxi.java:26: error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
+    public String getRegistrationNumber() {
+                  ^
+  overridden method is final
+1 error
+```
+
+The error happens because getRegistrationNumber() is declared final in Vehicle. A final method cannot be overridden, so no subclass can change how the registration number is returned.
+
 ## Question 3: Polymorphism
 
 ## Question 4: Abstraction
 
 ## AI usage
 
-I used Claude to generate the Q1 code and README answer, and to guide me.
+I used Claude to generate code and README answers, and to guide me.
