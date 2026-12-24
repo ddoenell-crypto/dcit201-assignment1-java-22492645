@@ -78,6 +78,28 @@ The error happens because getRegistrationNumber() is declared final in Vehicle. 
 
 ## Question 3: Polymorphism
 
+Run: `java PayrollTest`
+
+Output:
+
+```
+S001 | Ama Mensah | Salaried | GHS 4000.00
+H002 | Kofi Boateng | Hourly | GHS 3500.00
+C003 | Esi Owusu | Commission | GHS 3500.00
+I004 | Yaw Asante | Intern | GHS 1200.00
+Total payroll: GHS 12200.00
+Bonus at 10%: GHS 400.00
+Bonus at 15%: GHS 600.00
+Ama Mensah is on a fixed amount.
+Kofi Boateng worked 170.0 hours.
+Esi Owusu sold GHS 30000.00.
+Yaw Asante is on a fixed amount.
+```
+
+Compile-time polymorphism is shown by the two overloaded calculateBonus methods in Payroll, because the compiler chooses one from the arguments. Run-time polymorphism is shown by the overridden calculatePay() and getRole() methods.
+
+Each employee prints the correct role even though the array type is Employee[], because Java chooses the overridden method from the actual object at run time, not from the type of the array.
+
 ## Question 4: Abstraction
 
 ## AI usage
