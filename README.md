@@ -102,6 +102,35 @@ Each employee prints the correct role even though the array type is Employee[], 
 
 ## Question 4: Abstraction
 
+Run: `java NotificationTest`
+
+Output:
+
+```
+SMS to 0241234567: Lectures start on Monday. (GHS 0.05)
+Email to ama@st.ug.edu.gh: Your results are now available... (GHS 0.00)
+Push to tok_abc12345: Library closes at 9pm today. (GHS 0.00)
+FAILED: invalid recipient for SMS: 12345
+SMS to 0209876543: Reminder: the DCIT 201 assignm... (GHS 0.10)
+Total cost: GHS 0.15
+SMS to 0241234567 scheduled for 2027-01-10 08:00
+Email to ama@st.ug.edu.gh scheduled for 2027-01-10 08:00
+SMS to 0209876543 scheduled for 2027-01-10 08:00
+```
+
+Compiler error when trying new Notification(...):
+
+```
+NotificationTest.java:4: error: Notification is abstract; cannot be instantiated
+        Notification n = new Notification("0241234567", "Hi");
+                         ^
+1 error
+```
+
+This happens because Notification is an abstract class with methods that have no body, so Java does not allow an object to be created from it directly. Only its subclasses can be created.
+
+Notification is an abstract class because all notifications share fields, a constructor, getters and the send() method. Schedulable is an interface because it only describes an ability that some notifications have and others, like push, do not.
+
 ## AI usage
 
 I used Claude to generate code and README answers, and to guide me.
